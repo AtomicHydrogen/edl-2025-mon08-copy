@@ -35,7 +35,6 @@ Each group of **4 sensors** forms a **single I²C bus**.
 
 - **IC Placement**: Only TMAG3001 ICs are placed on the **top** layer to avoid magnetic interference.
 - **Other Components**: All resistors, capacitors, connectors, etc., are placed on the **bottom** layer.
-- **Ribbon Cable Connectors**: Provided on **both sides** for input/output signal routing.
 - **Test Points**: 10 test points on the **bottom** for signal probing and ground testing.
 
 ### Grounding and Layer Design

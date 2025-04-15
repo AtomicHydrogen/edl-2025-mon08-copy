@@ -6,7 +6,7 @@ To regenerate the bitstream, take the following steps:
 3. Add a Clocking Wizard IP from the IP Catalog. Configure its input clock as 12 MHz and clk_out_1 as 120MHz.
 4. Run Generate Bitstream.
 
-Overall working of the HDL:
+### Overall working of the HDL:  
 The Main readout hardware is interfaced with via SPI. In this way, commands are sent and data is received.
 A Frame consists of 64 Packets, one from each pixel. We have 16 I2C Masters that are controlled by 16 Bus Schedulers. 
 These Bus Schedulers are given commands by the Scheduling Core and return the output data and acknowledgements. 

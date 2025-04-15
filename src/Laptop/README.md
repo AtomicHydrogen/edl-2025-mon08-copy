@@ -1,10 +1,10 @@
 # Code for Laptop
 
-##Description
+## Description
 
 The Magnetic Field Viewer code is a Python-based system for visualizing real-time magnetic field data from remote sensors. It integrates network communication protocols to receive data via TCP and UDP channels and supports remote control of data sources using SSH through Paramiko. Data parsing routines handle incoming sensor streams, which are then visualized using a combination of graphical libraries. 2D heatmaps are rendered using OpenCV and Matplotlib, while 3D field distributions are displayed interactively using Plotly. 
 
-##Overview
+## Overview
 
 This application simulates acquiring sensor data from a remote device and provides:
 

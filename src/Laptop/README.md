@@ -40,7 +40,7 @@ Make sure you have Python 3 installed along with the following packages:
    - Coordinate Updates: Enter new coordinate values (r, θ, z) and click Update Coordinates. You can also use the arrow keys for quick changes.
    - Toggling mode of magnetic field: Use x key to plot Bx signed, y key to plot By signed, z key to plot Bz signed and m to plot modulus of B.
 
-# Function Summaries
+## Function Summaries
 
 - **Utility Functions**
 - 

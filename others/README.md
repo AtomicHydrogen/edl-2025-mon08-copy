@@ -1,4 +1,4 @@
-## Others Folder
+## Overview
 
 The `others/` folder contains supplementary resources related to the final hardware assembly, usage, and documentation.
 

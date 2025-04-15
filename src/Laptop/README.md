@@ -43,19 +43,13 @@ Make sure you have Python 3 installed along with the following packages:
 # Function Summaries
 
 - **Utility Functions**
-  - **`to_signed(val)`**  
-    Converts an unsigned 16-bit value to a signed integer.
-
+- 
   - **`extract_xyz_pixel(word)`**  
     Extracts X, Y, Z components and a pixel identifier from a 64-bit data word using bitwise manipulation.
-
-  - **`parse_data(in_data)`**  
-    Processes a sensor data frame by applying conversion factors to compute Cartesian coordinates and the magnetic field vector, along with the corresponding pixel value.
+    
 
 - **Signal and Networking Functions**
-  - **`handle_sigint(signum, frame)`**  
-    Handles SIGINT by sending a Ctrl+C to an active remote shell, if available.
-
+  
   - **`get_laptop_ip()`**  
     Determines the local machine’s IP address by connecting to an external server (8.8.8.8).
 
@@ -63,13 +57,7 @@ Make sure you have Python 3 installed along with the following packages:
     Connects via SSH to a remote Raspberry Pi to retrieve its IP address.
 
   - **`ssh_execute(pi_ip, remote_script_path, laptop_ip)`**  
-    Establishes an SSH connection to the Pi, executes a remote command/script, and logs the remote output to a file.
-
-  - **`initializer(pi_hostname, pi_username, pi_password, remote_script_path)`**  
-    Orchestrates the remote launch process by acquiring both laptop and Pi IP addresses and then calling `ssh_execute`.
-
-  - **`get_free_port()`**  
-    Probes the operating system to return an available free port (this function appears twice for separate contexts).
+    Establishes an SSH connection to the Pi, executes a remote command/script, and logs the remote output to a file
 
   - **`send_command(cmd)`**  
     Opens a TCP connection to send commands to the sensor system and prints the response.
@@ -100,15 +88,6 @@ Make sure you have Python 3 installed along with the following packages:
 
   - **`update_2d_heatmap(self)`, `update_2d_heatmap1(self)`, `update_2d_heatmap2(self)`**  
     Each function computes a 2D heatmap from sensor data along different projection slices by binning and averaging data, then uses OpenCV to generate and display colored heatmap images.
-
-  - **`close_app(self, event=None)`**  
-    Closes the application cleanly by destroying the Tkinter window.
-
-- **Introductory Screen Methods (within the `IntroScreen` class)**
-  - **`launch_main_app(self, event=None)`**  
-    Closes the intro screen and launches the main Tkinter application.
-  - **`close_app(self, event=None)`**  
-    Closes the introductory screen.
 
 - **Thread Starter Function**
   - **`start_network_threads()`**  

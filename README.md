@@ -7,4 +7,30 @@
 <!-- Modify from here -->
 ### EDL 2025 Project Submission Repository.
 
-Change this file to include the relevant information of your project. Refer to SUBMISSION_INSTRUCTIONS.md file and follow it for your final submission. Make sure to pass the GitHub Actions. (The Docs Added should turn green and it should say "passing")
+### Project Name: P-05 : Magnetic Field Camera
+### Team Number: MON-08
+### Team Members:
+- Aditya Vema Reddy Kesari (22b3985)
+- Ashwajit Singh (22b1227)
+- N V Navaneeth Rajesh (22b1215)
+- Raunak Mukherjee (22b3955)
+- Suchet Gopal (22b1814)
+
+### Problem Statement and Solution:
+
+<!-- Provide a description about the project and what you've learnt and achieved in this. -->
+
+<b> What is it? </b> \
+A magnetic field camera that senses the magnetic field distribution around an object and provides an interactive 3D visualization.
+
+<!-- Add a more detailed description/writeup here -->
+
+<!-- List out deliverables -->
+
+<!-- Walkthrough of this repo and what lies where -->
+
+<!-- Finally, learnings, experiences, difficulties and hardships -->
+
+<b> Key Learnings </b> \
+
+

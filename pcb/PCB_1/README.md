@@ -8,16 +8,16 @@ This repository contains the design files and documentation for the **TMAG3001 S
 - **Array Size**: 8x8 grid (64 sensors)  
 - **Inter-sensor Spacing**: 3.5 mm  
 - **PCB Type**: 4-layer board  
-- **Communication Protocol**: I²C  
+- **Communication Protocol**: I2C  
 
 ---
 
 ## Design Details
 
-### I²C Bus Structure
+### I2C Bus Structure
 
-Each group of **4 sensors** forms a **single I²C bus**.  
-- Each **TMAG3001** uses **3 I²C lines**: `SCL`, `SDA`, and `INT`.
+Each group of **4 sensors** forms a **single I2C bus**.  
+- Each **TMAG3001** uses **3 I2C lines**: `SCL`, `SDA`, and `INT`.
 - A single bus handles 4 sensors, with address selection via the `ADD` pin.
 - The `ADD` pin is tied to one of: `VCC`, `GND`, `SCL`, or `SDA` — enabling 4 unique addresses per bus.
 
@@ -25,7 +25,7 @@ Each group of **4 sensors** forms a **single I²C bus**.
 
 ### Electrical Components
 
-- **Pull-up Resistors**: 1.8 kΩ on all I²C lines  
+- **Pull-up Resistors**: 1.8 kΩ on all I2C lines  
 - **Decoupling Capacitors**:
   - 0.1 µF per IC
   - 2 × 1 µF bulk capacitors at the power input  

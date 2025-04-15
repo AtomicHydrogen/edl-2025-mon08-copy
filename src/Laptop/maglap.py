@@ -219,7 +219,7 @@ print(f"[INIT] {DATA_FILE} has been recreated.")
 if SIMULATION==1:
     if __name__ == '__main__':
         subprocess.Popen([
-            sys.executable, "p1.py",
+            sys.executable, "simulation.py",
             RPi_IP,
             str(LAPTOP_RECEIVE_PORT),
             str(LAPTOP_COMMAND_PORT),

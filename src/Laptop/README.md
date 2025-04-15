@@ -43,7 +43,6 @@ Make sure you have Python 3 installed along with the following packages:
 ## Function Summaries
 
 - **Utility Functions**
-- 
   - **`extract_xyz_pixel(word)`**  
     Extracts X, Y, Z components and a pixel identifier from a 64-bit data word using bitwise manipulation.
     

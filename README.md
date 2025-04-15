@@ -20,21 +20,21 @@
 
 <!-- Provide a description about the project and what you've learnt and achieved in this. -->
 
-<b> Problem Statement </b> \
+<b> Problem Statement </b> 
 
 High resolution magnetic imaging of objects is extremely important in industrial applications, to check for defects in manufactured parts like permanent magnets or motors. However, many current products like MAGCAM have exhorbitant costs that make them unviable for many people.
 
-<b> Our Solution </b> \
+<b> Our Solution </b> 
 
 MIRA M1 fills in this gap, as an affordable  magnetic field camera consisting of an 8x8 sensor array, that maps the field distribution in the volume around an object using an r-theta-z movement rig in just a few minutes. 
 
 The object to be measured is placed on a rotating platform, with the sensor array itself moving in the r-z plane, thus enabling the mapping out of 3D space. The user interacts with a laptop-based GUI, to move the sensors to the starting position, and then start the pre-programmed sweep. The GUI then shows the live heatmap of the values the sensor array sees (at above 80 frames per second), along with a continuously updating scatter plot showing a 3D visualisation of the field.
 
-<b> How It Works </b> \
+<b> How It Works </b> 
 
 The GUI starts an SSH connection to a Raspberry Pi, that controls the motors for rig movement, and communicates with the CMOD A7 FPGA that interfaces with the sensor array. When acquisition is started, the RPi rotates the theta motor by 360 degrees in 200 steps, acquiring data from sensors in every step. It then moves in the r direction in steps, repeating this process before it moves up in the z direction.
 
-<b> Deliverables </b> \
+<b> Deliverables </b> 
 
 - 2mm spatial resolution: **Achieved** (Currently with 1.75mm resolution, which can be increased further)
 - 1mT sensitivity: **Achieved** (Obtained 0.2mT sensitivity)

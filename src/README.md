@@ -4,10 +4,10 @@
 1. Acquire and configure your Rpi 5 with the full or lite debian OS.
 2. Connect the Rpi 5 to the same WiFi network as your laptop. Ensure there is no client isolation. A possible way to work around networks with client isolation is to configure the Rpi 5 to always connect to a specified hotspot setup on your laptop. Eg: my Rpi 5 always connects to my hotspot "asusr".
 3. Enable SPI on your Rpi 5:
-  a. Run sudo raspi-config
-  b. Use the arrow key to select Interfacing Options -> SPI -> Yes, when it prompts you to enable SPI.
-  c. Select yes if it asks about automatically loading the kernel module.
-  d. Right arrow to select the <Finish> button.
+- Run sudo raspi-config
+- Use the arrow key to select Interfacing Options -> SPI -> Yes, when it prompts you to enable SPI.
+- Select yes if it asks about automatically loading the kernel module.
+- Right arrow to select the <Finish> button.
 
 ## Functioning
 The RPi 5 code performs 5 major functions in independent threads:

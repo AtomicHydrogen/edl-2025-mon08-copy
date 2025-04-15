@@ -39,3 +39,78 @@ Make sure you have Python 3 installed along with the following packages:
    - Control Buttons: Click Start, Stop, Pause, or Reset to control data acquisition.
    - Coordinate Updates: Enter new coordinate values (r, θ, z) and click Update Coordinates. You can also use the arrow keys for quick changes.
    - Toggling mode of magnetic field: Use x key to plot Bx signed, y key to plot By signed, z key to plot Bz signed and m to plot modulus of B.
+
+# Function Summaries
+
+- **Utility Functions**
+  - **`to_signed(val)`**  
+    Converts an unsigned 16-bit value to a signed integer.
+
+  - **`extract_xyz_pixel(word)`**  
+    Extracts X, Y, Z components and a pixel identifier from a 64-bit data word using bitwise manipulation.
+
+  - **`parse_data(in_data)`**  
+    Processes a sensor data frame by applying conversion factors to compute Cartesian coordinates and the magnetic field vector, along with the corresponding pixel value.
+
+- **Signal and Networking Functions**
+  - **`handle_sigint(signum, frame)`**  
+    Handles SIGINT by sending a Ctrl+C to an active remote shell, if available.
+
+  - **`get_laptop_ip()`**  
+    Determines the local machine’s IP address by connecting to an external server (8.8.8.8).
+
+  - **`get_pi_ip(pi_hostname, username, password)`**  
+    Connects via SSH to a remote Raspberry Pi to retrieve its IP address.
+
+  - **`ssh_execute(pi_ip, remote_script_path, laptop_ip)`**  
+    Establishes an SSH connection to the Pi, executes a remote command/script, and logs the remote output to a file.
+
+  - **`initializer(pi_hostname, pi_username, pi_password, remote_script_path)`**  
+    Orchestrates the remote launch process by acquiring both laptop and Pi IP addresses and then calling `ssh_execute`.
+
+  - **`get_free_port()`**  
+    Probes the operating system to return an available free port (this function appears twice for separate contexts).
+
+  - **`send_command(cmd)`**  
+    Opens a TCP connection to send commands to the sensor system and prints the response.
+
+- **Network Receiver Functions**
+  - **`persistent_receiver()`**  
+    Runs a persistent TCP server that accepts incoming sensor data, parses each received line using `parse_data`, and appends the processed data to a global list and a log file.
+
+  - **`udp_persistent_receiver()`**  
+    Sets up a non-blocking UDP receiver to read JSON-formatted heatmap data, update a global variable, and compute packet reception rate over a specified time window.
+
+- **User Input and Event Handling**
+  - **`on_arrow_key(event)`**  
+    Handles arrow key inputs to adjust coordinate values (r, θ, z) in the GUI and sends an update command reflecting these changes.
+
+- **Tkinter Application Methods (within the `App` class)**
+  - **`button_command(self, command_type)`**  
+    Interprets button presses (start, stop, pause, reset, coordinate update) and sends corresponding commands, updating the status display accordingly.
+
+  - **`update_opencv_heatmap(self)`**  
+    Continuously updates the OpenCV heatmap display (at ~30 FPS) by processing new UDP data, resizing, normalizing, and colorizing the heatmap.
+
+  - **`update_rate(self)`**  
+    Regularly updates the UDP data rate and packet count information in the GUI.
+
+  - **`update_field_distribution(self)`**  
+    Generates a 3D scatter plot of the magnetic field data, filtering points below a threshold, applying a colormap, and updating the plot within the GUI.
+
+  - **`update_2d_heatmap(self)`, `update_2d_heatmap1(self)`, `update_2d_heatmap2(self)`**  
+    Each function computes a 2D heatmap from sensor data along different projection slices by binning and averaging data, then uses OpenCV to generate and display colored heatmap images.
+
+  - **`close_app(self, event=None)`**  
+    Closes the application cleanly by destroying the Tkinter window.
+
+- **Introductory Screen Methods (within the `IntroScreen` class)**
+  - **`launch_main_app(self, event=None)`**  
+    Closes the intro screen and launches the main Tkinter application.
+  - **`close_app(self, event=None)`**  
+    Closes the introductory screen.
+
+- **Thread Starter Function**
+  - **`start_network_threads()`**  
+    Initiates separate threads for running the TCP (`persistent_receiver`) and UDP (`udp_persistent_receiver`) receivers concurrently.
+

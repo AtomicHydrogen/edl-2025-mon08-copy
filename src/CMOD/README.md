@@ -11,3 +11,16 @@ The Main readout hardware is interfaced with via SPI. In this way, commands are 
 A Frame consists of 64 Packets, one from each pixel. We have 16 I2C Masters that are controlled by 16 Bus Schedulers. 
 These Bus Schedulers are given commands by the Scheduling Core and return the output data and acknowledgements. 
 The output data is stored in a 64 Packet deep FIFO for SPI readout.
+
+### Boot-up sequence of the FPGA
+On reset, the first command that should be sent is 'A1H'. This is the boot command and configures the sensors for readout. If new boot configurations are desired, the boot_wd part of the FSM logic in tmag_bus_scheduler can be updated. This will reflect for all sensors.  
+
+After this, the command '51H' triggers the start of readout and will cause data packets to start accumulating in the FIFO. The Master device should be ready to read as soon as this command is sent to avoid data loss. An 8 bit timestamp can be used to track packet continuity or dropping. 
+
+The 64 bit data is present in the following format: 
+
+Header (1) = 0b1, Pix ID Upper (3), Timestamp (8), Z Data (16), Y Data [15:12] (4)
+Parity (1)      , Pix ID Lower (3),                Y Data [11:0] (12), X Data (16)
+Parity is such that every packet has an even number of '1's.
+
+Once the readout is complete, send the command '52H'to stop readout. There may be some left-over data in the FIFO which should be emptied until '0x0' is receieved to setup the system properly for the next readout.

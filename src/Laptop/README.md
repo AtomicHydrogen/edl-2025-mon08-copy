@@ -5,6 +5,9 @@ Keep the miga1_bg.png in the same folder as mag1.py or maglap_filter.py. Additio
 
 ## Usage:
 Download the python script into a directory of your choosing. Enter command prompt (on Windows) and cd to the location in which the python script is located. Launch the python script as `python mag1.py` from terminal (or any other working format). 
+
+To close the application - go to the open terminal where the python script is running and press `Ctrl-C` to send a keyboard interrupt. Then close the terminal.
+
 ## Description
 
 The Magnetic Field Viewer code is a Python-based system for visualizing real-time magnetic field data from remote sensors. It integrates network communication protocols to receive data via TCP and UDP channels and supports remote control of data sources using SSH through Paramiko. Data parsing routines handle incoming sensor streams, which are then visualized using a combination of graphical libraries. 2D heatmaps are rendered using OpenCV and Matplotlib, while 3D field distributions are displayed interactively using Plotly. 

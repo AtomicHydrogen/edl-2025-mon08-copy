@@ -2,6 +2,9 @@
 
 ## Note:
 Keep the miga1_bg.png in the same folder as maglap.py or maglap_filter.py. Additionally, use maglap.py primarily, maglap_filter.py is a version with noise filtering on the live heatmap (usage is upto consumer preference).
+
+## Usage:
+Download the python script into a directory of your choosing. Enter command prompt (on Windows) and cd to the location in which the python script is located. Launch the python script as `python maglap.py` from terminal (or any other working format). 
 ## Description
 
 The Magnetic Field Viewer code is a Python-based system for visualizing real-time magnetic field data from remote sensors. It integrates network communication protocols to receive data via TCP and UDP channels and supports remote control of data sources using SSH through Paramiko. Data parsing routines handle incoming sensor streams, which are then visualized using a combination of graphical libraries. 2D heatmaps are rendered using OpenCV and Matplotlib, while 3D field distributions are displayed interactively using Plotly. 

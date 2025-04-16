@@ -852,7 +852,7 @@ def start_network_threads():
 if __name__ == '__main__':
     log_filename = "parsed_data.txt"
     start_network_threads()
-    if SIMULATION==0:
+    if SIMULATION=="0":
     # Start remote command initialization.
         remote_thread = threading.Thread(
             target=initializer,

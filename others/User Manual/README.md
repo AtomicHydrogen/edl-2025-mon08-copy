@@ -19,7 +19,7 @@ Once this is done, reboot the RPi and wait for connection. If it doesn't connect
 After the RPi is connected, use MobaXTerm to ssh with user 'raunak', hostname 'raspberrypi.local' and password '123' . If the connection is succesfull, exit the SSH session.
 
 ### Running the system
-After successfull SSH connection, run the script 'l10.py' on the laptop, entering the SSH password '123' when prompted. If the connections to the CMOD are proper, the ACK Packets 'ACCACCBE21A1A1A1', 'ACCACCBEFFFF00A1' and 'ACCACCBE51515151' should appear in this order. If not, please verify the SPI connections and restart the system.
+After successfull SSH connection, run the script 'maglap.py' on the laptop, entering the SSH password '123' when prompted. If the connections to the CMOD are proper, the ACK Packets 'ACCACCBE21A1A1A1', 'ACCACCBEFFFF00A1' and 'ACCACCBE51515151' should appear in this order. If not, please verify the SPI connections and restart the system.
 
 If the ACKs appear, pan to the GUI window which should appear and press Login. 
 
